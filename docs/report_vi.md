@@ -217,6 +217,6 @@ Khi vùng phản xạ quá mạnh hoặc bị bão hòa pixel (như trường h�
 | 10 | Ablation Study & High-Res Tiling | `figures/ablation_study.png` + phân tích nghịch lý PSNR vs LPIPS trên `real20` |
 | 11 | Đánh giá trực quan (Mẫu tốt) | `figures/comparison_grid_good.png` |
 | 12 | Phân tích Failure Cases | `figures/failure_cases_zoom.png` (RS hỏng ở phản xạ nét; DL hỏng ở vùng bão hòa) |
-| 13 | Demo trực tiếp (Gradio App) & Ảnh tự chụp | Chạy trực tiếp `app.py` với thanh kéo Before/After, lớp $R$, mặt nạ $M$ |
+| 13 | Demo trực tiếp (GlareOff App) & Ảnh tự chụp | Chạy trực tiếp `app.py` với thanh kéo Before/After, lớp $R$, mặt nạ $M$ |
 | 14 | Kết luận & Hướng phát triển | Tổng kết bảng ưu/nhược + 2–3 ảnh minh họa GenSIRR (CVPR 2026, HF Space) |
 | 15 | Hỏi đáp (Q&A) | Cảm ơn & sẵn sàng giải đáp |

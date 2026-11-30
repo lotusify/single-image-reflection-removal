@@ -20,6 +20,11 @@ outputs/*/
 !outputs/*.csv
 !outputs/*.json
 
+# Frontend build & dependencies
+web/node_modules/
+web/dist/
+.agents/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

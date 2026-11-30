@@ -70,11 +70,16 @@ Lệnh trên sẽ tự động tải 3 checkpoint (`DSRNet`, `DSIT`, `RDNet`) v�
 
 ## 4. Cách sử dụng
 
-### Mở Demo trực quan (Gradio)
+### Mở Demo trực quan (GlareOff · React + shadcn/ui + FastAPI)
 ```powershell
+# Cài frontend & build lần đầu (yêu cầu Node.js >= 20)
+npm --prefix web install
+npm --prefix web run build
+
+# Khởi chạy FastAPI + giao diện web
 python app.py
 ```
-Mở trình duyệt tại `http://127.0.0.1:7860` để kéo thanh trượt Trước/Sau, xem lớp phản xạ $R$, mặt nạ mềm $M$ và so sánh cả 5 phương pháp.
+Mở trình duyệt tại `http://127.0.0.1:7860` để kéo thanh trượt Trước/Sau, xem lớp $T$, lớp $R$, mặt nạ mềm $M$, so sánh 5 phương pháp và tra cứu bảng thực nghiệm.
 
 ### Chạy trên ảnh tự chụp qua kính
 1. Chép 5–10 ảnh tự chụp (`.jpg`, `.png`, `.webp`) vào `data/custom/`.
