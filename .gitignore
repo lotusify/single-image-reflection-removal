@@ -1,0 +1,25 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Cloned third-party toolbox (install via README instructions)
+third_party/
+
+# Large model checkpoints & datasets (downloaded via scripts/download_assets.py)
+checkpoints/
+data/downloads/
+data/sirs/
+data/custom/*
+!data/custom/README.md
+
+# Heavy per-image outputs (keep aggregated CSV/JSON metrics in outputs/)
+outputs/*/
+!outputs/*.csv
+!outputs/*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db

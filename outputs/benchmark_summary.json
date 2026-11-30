@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "relative_smoothness": {
+      "load_time_sec": 0.0,
+      "single_thread_cpu_ms": 1693.50065000026
+    },
+    "dsrnet": {
+      "load_time_sec": 2.8229456000008213,
+      "peak_vram_mb": 3020.20751953125
+    },
+    "dsit": {
+      "load_time_sec": 4.246299500000532,
+      "peak_vram_mb": 3958.5029296875
+    },
+    "rdnet": {
+      "load_time_sec": 3.3778345999999146,
+      "peak_vram_mb": 1736.84130859375
+    },
+    "best_backbone": "dsit",
+    "dl_overall_psnr": {
+      "dsrnet": 25.59517135977362,
+      "dsit": 26.45939691310988,
+      "rdnet": 26.169423649979155
+    },
+    "adaptive_thresholds": {
+      "tau_low": 0.01,
+      "tau_high": 0.06
+    }
+  },
+  "summary": [
+    {
+      "method": "Relative Smoothness",
+      "dataset": "Real20",
+      "count": 20,
+      "psnr": 19.171958919397827,
+      "ssim": 0.6917538667745347,
+      "lpips": 0.3119504936039448,
+      "time_ms": 2187.118279999595
+    },
+    {
+      "method": "Relative Smoothness",
+      "dataset": "SIR2-Objects",
+      "count": 200,
+      "psnr": 21.12952021492869,
+      "ssim": 0.8234622102921239,
+      "lpips": 0.18705714669078588,
+      "time_ms": 6972.879372499938
+    },
+    {
+      "method": "Relative Smoothness",
+      "dataset": "SIR2-PostCard",
+      "count": 199,
+      "psnr": 20.788622406719778,
+      "ssim": 0.8102689866689551,
+      "lpips": 0.22487963219383852,
+      "time_ms": 6885.722193969856
+    },
+    {
+      "method": "Relative Smoothness",
+      "dataset": "SIR2-Wild",
+      "count": 55,
+      "psnr": 22.185746232936705,
+      "ssim": 0.8366289132018581,
+      "lpips": 0.19603226909583266,
+      "time_ms": 6427.32079818194
+    },
+    {
+      "method": "Relative Smoothness",
+      "dataset": "Nature",
+      "count": 20,
+      "psnr": 19.417524977520856,
+      "ssim": 0.7147489172198385,
+      "lpips": 0.29067320972681043,
+      "time_ms": 3920.4184850003912
+    },
+    {
+      "method": "DSRNet",
+      "dataset": "Real20",
+      "count": 20,
+      "psnr": 23.463606963761755,
+      "ssim": 0.8111379453686262,
+      "lpips": 0.14421118656173348,
+      "time_ms": 488.2000500000686
+    },
+    {
+      "method": "DSRNet",
+      "dataset": "SIR2-Objects",
+      "count": 200,
+      "psnr": 26.52224693850011,
+      "ssim": 0.9212410310334286,
+      "lpips": 0.0633244854863733,
+      "time_ms": 762.9447054999674
+    },
+    {
+      "method": "DSRNet",
+      "dataset": "SIR2-PostCard",
+      "count": 199,
+      "psnr": 24.74728516864487,
+      "ssim": 0.9133577597820457,
+      "lpips": 0.10817145816420191,
+      "time_ms": 764.4653025125803
+    },
+    {
+      "method": "DSRNet",
+      "dataset": "SIR2-Wild",
+      "count": 55,
+      "psnr": 26.47151575020535,
+      "ssim": 0.9102227266986812,
+      "lpips": 0.09306349121034145,
+      "time_ms": 759.9943545454483
+    },
+    {
+      "method": "DSRNet",
+      "dataset": "Nature",
+      "count": 20,
+      "psnr": 24.48250049656438,
+      "ssim": 0.8206989477622295,
+      "lpips": 0.11680569127202034,
+      "time_ms": 849.3130799998653
+    },
+    {
+      "method": "DSIT",
+      "dataset": "Real20",
+      "count": 20,
+      "psnr": 23.64268751960222,
+      "ssim": 0.81378502255727,
+      "lpips": 0.1410883953794837,
+      "time_ms": 380.0862799997958
+    },
+    {
+      "method": "DSIT",
+      "dataset": "SIR2-Objects",
+      "count": 200,
+      "psnr": 27.280833108176104,
+      "ssim": 0.9264055810922766,
+      "lpips": 0.06768090418539942,
+      "time_ms": 583.8516975000584
+    },
+    {
+      "method": "DSIT",
+      "dataset": "SIR2-PostCard",
+      "count": 199,
+      "psnr": 25.936210657296456,
+      "ssim": 0.928512039633994,
+      "lpips": 0.08438415481854024,
+      "time_ms": 594.8177316583483
+    },
+    {
+      "method": "DSIT",
+      "dataset": "SIR2-Wild",
+      "count": 55,
+      "psnr": 26.59550218097806,
+      "ssim": 0.9137468902830578,
+      "lpips": 0.08961029303344813,
+      "time_ms": 592.3530290910011
+    },
+    {
+      "method": "DSIT",
+      "dataset": "Nature",
+      "count": 20,
+      "psnr": 25.893158114661425,
+      "ssim": 0.8284230503444558,
+      "lpips": 0.12309491764754057,
+      "time_ms": 677.5403650000953
+    },
+    {
+      "method": "RDNet",
+      "dataset": "Real20",
+      "count": 20,
+      "psnr": 24.27588008979908,
+      "ssim": 0.8274668530297162,
+      "lpips": 0.12670978331007063,
+      "time_ms": 666.7313150000155
+    },
+    {
+      "method": "RDNet",
+      "dataset": "SIR2-Objects",
+      "count": 200,
+      "psnr": 26.518387080427164,
+      "ssim": 0.9208366779043918,
+      "lpips": 0.07274886153638363,
+      "time_ms": 316.64758250003615
+    },
+    {
+      "method": "RDNet",
+      "dataset": "SIR2-PostCard",
+      "count": 199,
+      "psnr": 25.6692449297699,
+      "ssim": 0.9199499013872557,
+      "lpips": 0.08250095776689412,
+      "time_ms": 317.9134793969555
+    },
+    {
+      "method": "RDNet",
+      "dataset": "SIR2-Wild",
+      "count": 55,
+      "psnr": 27.422497745611313,
+      "ssim": 0.9116806085955451,
+      "lpips": 0.09059693508527496,
+      "time_ms": 342.90238909095274
+    },
+    {
+      "method": "RDNet",
+      "dataset": "Nature",
+      "count": 20,
+      "psnr": 26.104157408772785,
+      "ssim": 0.8314466701250289,
+      "lpips": 0.08407175336033106,
+      "time_ms": 416.67852499995206
+    },
+    {
+      "method": "Adaptive Pipeline (Ours)",
+      "dataset": "Real20",
+      "count": 20,
+      "psnr": 23.886683732989475,
+      "ssim": 0.8142214033804505,
+      "lpips": 0.1398263841867447,
+      "time_ms": 814.7016100007022
+    },
+    {
+      "method": "Adaptive Pipeline (Ours)",
+      "dataset": "SIR2-Objects",
+      "count": 200,
+      "psnr": 27.161386955471,
+      "ssim": 0.9258901278406003,
+      "lpips": 0.0656780915427953,
+      "time_ms": 1279.1769875001137
+    },
+    {
+      "method": "Adaptive Pipeline (Ours)",
+      "dataset": "SIR2-PostCard",
+      "count": 199,
+      "psnr": 26.142334721553443,
+      "ssim": 0.9305161507834244,
+      "lpips": 0.08413852575286548,
+      "time_ms": 1086.8068080401383
+    },
+    {
+      "method": "Adaptive Pipeline (Ours)",
+      "dataset": "SIR2-Wild",
+      "count": 55,
+      "psnr": 26.918338707482114,
+      "ssim": 0.913407834541668,
+      "lpips": 0.09059632886201144,
+      "time_ms": 1087.503870908999
+    },
+    {
+      "method": "Adaptive Pipeline (Ours)",
+      "dataset": "Nature",
+      "count": 20,
+      "psnr": 25.96435179859578,
+      "ssim": 0.825421656673177,
+      "lpips": 0.11599501874297857,
+      "time_ms": 1270.0282400001015
+    },
+    {
+      "method": "Relative Smoothness",
+      "dataset": "Overall",
+      "count": 494,
+      "psnr": 20.961225956827665,
+      "ssim": 0.8098797901043249,
+      "lpips": 0.2125439777563096,
+      "time_ms": 6559.692247570839
+    },
+    {
+      "method": "DSRNet",
+      "dataset": "Overall",
+      "count": 494,
+      "psnr": 25.59517135977362,
+      "ssim": 0.9083105024986993,
+      "lpips": 0.09014139037488805,
+      "time_ms": 755.6022032388568
+    },
+    {
+      "method": "DSIT",
+      "dataset": "Overall",
+      "count": 494,
+      "psnr": 26.45939691310988,
+      "ssim": 0.917318324957941,
+      "lpips": 0.08206651826588972,
+      "time_ms": 584.7591449393237
+    },
+    {
+      "method": "RDNet",
+      "dataset": "Overall",
+      "count": 494,
+      "psnr": 26.169423649979155,
+      "ssim": 0.912060870228324,
+      "lpips": 0.0813075406194065,
+      "time_ms": 338.3039010121521
+    },
+    {
+      "method": "Adaptive Pipeline (Ours)",
+      "dataset": "Overall",
+      "count": 494,
+      "psnr": 26.54277599236145,
+      "ssim": 0.9177753677629269,
+      "lpips": 0.08092795765057569,
+      "time_ms": 1161.1685469636059
+    }
+  ]
+}

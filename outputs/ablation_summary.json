@@ -1,0 +1,272 @@
+[
+  {
+    "variant": "1. Base (DSIT)",
+    "dataset": "Real20",
+    "count": 20,
+    "psnr": 23.64268751960222,
+    "ssim": 0.81378502255727,
+    "lpips": 0.1410883953794837,
+    "time_ms": 384.04578999998193
+  },
+  {
+    "variant": "2. + TTA (hflip)",
+    "dataset": "Real20",
+    "count": 20,
+    "psnr": 24.039912423512167,
+    "ssim": 0.8165609728112168,
+    "lpips": 0.13982356628403067,
+    "time_ms": 778.7096999998539
+  },
+  {
+    "variant": "3. + TTA (dihedral4)",
+    "dataset": "Real20",
+    "count": 20,
+    "psnr": 24.178604887704232,
+    "ssim": 0.8223487424241757,
+    "lpips": 0.13226370234042406,
+    "time_ms": 1557.404250000036
+  },
+  {
+    "variant": "4. + Guided Soft Mask",
+    "dataset": "Real20",
+    "count": 20,
+    "psnr": 23.51373059481896,
+    "ssim": 0.8120387061015648,
+    "lpips": 0.14097209218889475,
+    "time_ms": 399.81413499990595
+  },
+  {
+    "variant": "5. Full Adaptive (Ours)",
+    "dataset": "Real20",
+    "count": 20,
+    "psnr": 23.88668373298948,
+    "ssim": 0.8142214033804505,
+    "lpips": 0.1398263841867447,
+    "time_ms": 814.7016100007022
+  },
+  {
+    "variant": "1. Base (DSIT)",
+    "dataset": "SIR2-Objects",
+    "count": 200,
+    "psnr": 27.280833108176108,
+    "ssim": 0.9264055810922767,
+    "lpips": 0.06768090418539942,
+    "time_ms": 599.790285500012
+  },
+  {
+    "variant": "2. + TTA (hflip)",
+    "dataset": "SIR2-Objects",
+    "count": 200,
+    "psnr": 27.395179186953023,
+    "ssim": 0.9282950462065539,
+    "lpips": 0.06564787891693413,
+    "time_ms": 1236.0849350000171
+  },
+  {
+    "variant": "3. + TTA (dihedral4)",
+    "dataset": "SIR2-Objects",
+    "count": 200,
+    "psnr": 27.449938711354974,
+    "ssim": 0.929333580258444,
+    "lpips": 0.06483380530029535,
+    "time_ms": 2456.9644809999863
+  },
+  {
+    "variant": "4. + Guided Soft Mask",
+    "dataset": "SIR2-Objects",
+    "count": 200,
+    "psnr": 27.031653133568856,
+    "ssim": 0.9240564757451198,
+    "lpips": 0.0677818593941629,
+    "time_ms": 643.335186000013
+  },
+  {
+    "variant": "5. Full Adaptive (Ours)",
+    "dataset": "SIR2-Objects",
+    "count": 200,
+    "psnr": 27.161386955471,
+    "ssim": 0.9258901278406003,
+    "lpips": 0.0656780915427953,
+    "time_ms": 1279.1769875001137
+  },
+  {
+    "variant": "1. Base (DSIT)",
+    "dataset": "SIR2-PostCard",
+    "count": 199,
+    "psnr": 25.936210657296456,
+    "ssim": 0.9285120396339941,
+    "lpips": 0.08438415481854024,
+    "time_ms": 520.8149180904807
+  },
+  {
+    "variant": "2. + TTA (hflip)",
+    "dataset": "SIR2-PostCard",
+    "count": 199,
+    "psnr": 26.090506907960766,
+    "ssim": 0.9300693015137715,
+    "lpips": 0.08486535241967769,
+    "time_ms": 1059.428510050127
+  },
+  {
+    "variant": "3. + TTA (dihedral4)",
+    "dataset": "SIR2-PostCard",
+    "count": 199,
+    "psnr": 26.285182639033692,
+    "ssim": 0.9325342394065766,
+    "lpips": 0.0826811821354394,
+    "time_ms": 2113.133663819044
+  },
+  {
+    "variant": "4. + Guided Soft Mask",
+    "dataset": "SIR2-PostCard",
+    "count": 199,
+    "psnr": 25.99325195760269,
+    "ssim": 0.9290869860142098,
+    "lpips": 0.08390558687923243,
+    "time_ms": 543.7576989950676
+  },
+  {
+    "variant": "5. Full Adaptive (Ours)",
+    "dataset": "SIR2-PostCard",
+    "count": 199,
+    "psnr": 26.142334721553443,
+    "ssim": 0.9305161507834246,
+    "lpips": 0.08413852575286548,
+    "time_ms": 1086.8068080401383
+  },
+  {
+    "variant": "1. Base (DSIT)",
+    "dataset": "SIR2-Wild",
+    "count": 55,
+    "psnr": 26.595502180978066,
+    "ssim": 0.9137468902830578,
+    "lpips": 0.08961029303344813,
+    "time_ms": 520.9776672725803
+  },
+  {
+    "variant": "2. + TTA (hflip)",
+    "dataset": "SIR2-Wild",
+    "count": 55,
+    "psnr": 26.720418416970897,
+    "ssim": 0.9146743022065787,
+    "lpips": 0.08801796898584474,
+    "time_ms": 1059.516072727208
+  },
+  {
+    "variant": "3. + TTA (dihedral4)",
+    "dataset": "SIR2-Wild",
+    "count": 55,
+    "psnr": 26.69959682173182,
+    "ssim": 0.9141042033568365,
+    "lpips": 0.08789998653598807,
+    "time_ms": 2113.601634545392
+  },
+  {
+    "variant": "4. + Guided Soft Mask",
+    "dataset": "SIR2-Wild",
+    "count": 55,
+    "psnr": 26.805578437039447,
+    "ssim": 0.91267000004955,
+    "lpips": 0.09195882207290693,
+    "time_ms": 544.2236890906894
+  },
+  {
+    "variant": "5. Full Adaptive (Ours)",
+    "dataset": "SIR2-Wild",
+    "count": 55,
+    "psnr": 26.91833870748211,
+    "ssim": 0.9134078345416681,
+    "lpips": 0.09059632886201144,
+    "time_ms": 1087.503870908999
+  },
+  {
+    "variant": "1. Base (DSIT)",
+    "dataset": "Nature",
+    "count": 20,
+    "psnr": 25.893158114661425,
+    "ssim": 0.8284230503444558,
+    "lpips": 0.12309491764754057,
+    "time_ms": 609.714829999848
+  },
+  {
+    "variant": "2. + TTA (hflip)",
+    "dataset": "Nature",
+    "count": 20,
+    "psnr": 26.017193871084828,
+    "ssim": 0.8292465940738637,
+    "lpips": 0.12211474739015102,
+    "time_ms": 1239.0687749999415
+  },
+  {
+    "variant": "3. + TTA (dihedral4)",
+    "dataset": "Nature",
+    "count": 20,
+    "psnr": 26.13394183335248,
+    "ssim": 0.8294816207270813,
+    "lpips": 0.12443635761737823,
+    "time_ms": 2471.4025350001066
+  },
+  {
+    "variant": "4. + Guided Soft Mask",
+    "dataset": "Nature",
+    "count": 20,
+    "psnr": 25.846785162480508,
+    "ssim": 0.8248625150408513,
+    "lpips": 0.11680069379508495,
+    "time_ms": 635.203879999608
+  },
+  {
+    "variant": "5. Full Adaptive (Ours)",
+    "dataset": "Nature",
+    "count": 20,
+    "psnr": 25.96435179859578,
+    "ssim": 0.8254216566731772,
+    "lpips": 0.11599501874297857,
+    "time_ms": 1270.0282400001015
+  },
+  {
+    "variant": "1. Base (DSIT)",
+    "dataset": "Overall",
+    "count": 494,
+    "psnr": 26.45939691310988,
+    "ssim": 0.917318324957941,
+    "lpips": 0.08206651826588972,
+    "time_ms": 550.8688459514101
+  },
+  {
+    "variant": "2. + TTA (hflip)",
+    "dataset": "Overall",
+    "count": 494,
+    "psnr": 26.602857997773555,
+    "ssim": 0.9189595915012445,
+    "lpips": 0.08116910016722223,
+    "time_ms": 1126.8668299594556
+  },
+  {
+    "variant": "3. + TTA (dihedral4)",
+    "dataset": "Overall",
+    "count": 494,
+    "psnr": 26.711473374605433,
+    "ssim": 0.9205533768041472,
+    "lpips": 0.07973444688997348,
+    "time_ms": 2244.3941718623205
+  },
+  {
+    "variant": "4. + Guided Soft Mask",
+    "dataset": "Overall",
+    "count": 494,
+    "psnr": 26.39778318919001,
+    "ssim": 0.9162641291324398,
+    "lpips": 0.08191654777629415,
+    "time_ms": 581.9989524291483
+  },
+  {
+    "variant": "5. Full Adaptive (Ours)",
+    "dataset": "Overall",
+    "count": 494,
+    "psnr": 26.54277599236145,
+    "ssim": 0.9177753677629268,
+    "lpips": 0.08092795765057569,
+    "time_ms": 1161.1685469636059
+  }
+]
