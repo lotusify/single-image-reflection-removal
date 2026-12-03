@@ -1,0 +1,31 @@
+<section id="visual" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Đánh giá trực quan</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Đánh giá trực quan trên các mẫu tốt</h2>
+<div style="display:flex;gap:40px;width:1664px">
+<img src="/_blob/ef5646e09125acebd135f1a89d76eaad" alt="Lưới so sánh ảnh đầu vào, năm phương pháp và ground truth trên bốn mẫu thuộc bốn tập dữ liệu" style="width:1080px;height:585px;object-fit:contain;border:1px solid #DCD5C4;border-radius:8px;background:#FBF8F0">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<p style="font-size:24px;color:#616C67;line-height:1.4;width:520px">Mỗi ô ghi PSNR / SSIM so với ground truth. Bốn hàng là bốn tập dữ liệu khác nhau.</p>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #2E6E6A;padding-top:14px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">SIR2-Wild 028</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67;width:520px">Ours 37.27 dB, cao nhất hàng. Relative Smoothness chỉ 21.10 dB.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #DCD5C4;padding-top:14px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Real20 580</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67;width:520px">RDNet 37.16 dB cao nhất. Ours thấp hơn, còn 33.47 dB.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #DCD5C4;padding-top:14px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">SIR2-PostCard 127</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67;width:520px">DSIT 30.60 dB, RDNet chỉ 24.45 dB trên mẫu này.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #DCD5C4;padding-top:14px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Nature 1_3</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67;width:520px">DSIT 34.34 dB sát ground truth, Ours 33.40 dB.</p>
+</div>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Thứ tự cột: Input · Rel. Smoothness · DSRNet · DSIT · RDNet · Ours · Ground Truth</p>
+<p style="font-size:24px">13 / 18</p>
+</div>
+<aside>Đây là lưới so sánh định tính, bốn hàng là bốn tập khác nhau, bảy cột gồm ảnh đầu vào, năm phương pháp và ground truth. Cần đọc trung thực: không hàng nào một phương pháp thắng tuyệt đối. Hàng SIR2-Wild, pipeline của em cao nhất, 37.27 dB, vượt cả ground truth về điểm số ở một số vùng vì ground truth cũng có sai lệch. Nhưng hàng Real20, RDNet lại cao nhất và bản của em thấp hơn gần bốn dB. Hàng PostCard thì DSIT vượt trội, RDNet tụt sâu. Đây chính là lý do phải so sánh theo loại cảnh chứ không chỉ theo một con số trung bình.</aside>
+</section>

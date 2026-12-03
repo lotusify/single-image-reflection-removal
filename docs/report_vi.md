@@ -10,7 +10,7 @@ Trong chuyên đề này, chúng tôi triển khai và đánh giá hệ thống 
 1. **Relative Smoothness** (Li & Brown, CVPR 2014 — tối ưu 2D-FFT Half-Quadratic Splitting trên CPU).
 2. **DSRNet** (Hu & Guo, ICCV 2023 — mạng hai luồng kết hợp thành phần residual học được).
 3. **DSIT** (NeurIPS 2024 — Interactive Dual-Stream Transformer kết hợp Swin & Local Conv prior).
-4. **RDNet** (CVPR 2025 / vô địch NTIRE 2025 — Reversible Decoupling Network chống mất mát thông tin).
+4. **RDNet** (CVPR 2025 — nền tảng của đội X-Reflection giành giải Nhất NTIRE 2025 với RDNet+ — Reversible Decoupling Network chống mất mát thông tin).
 
 Từ phân tích điểm yếu của các mô hình có sẵn (nhiễu vùng nền sạch không có phản xạ, quá tải VRAM hoặc mất chi tiết khi chạy ảnh thực tế độ phân giải lớn), chúng tôi đề xuất **Adaptive Pipeline (Ours)** — một quy trình xử lý ảnh **không cần huấn luyện lại (training-free)** kết hợp: **(i) Overlapping 2D-Hann Tiling**, **(ii) Test-Time Augmentation (TTA)** và **(iii) Guided-Filter Soft Mask Blending** (dựa trên bộ lọc giữ cạnh của He et al.). Kết quả thực nghiệm cho thấy trên toàn bộ 494 cặp ảnh, `Adaptive Pipeline (Ours)` trên nền `DSIT` đạt **PSNR 26.54 dB**, **SSIM 0.9178**, **LPIPS 0.0809** (cải thiện đồng thời cả 3 độ đo so với các mô hình đơn lẻ trong bảng chính), trong khi cấu hình `DSIT + TTA (dihedral4)` đạt tới **26.71 dB / 0.9206 / 0.0797**. Ở bài kiểm tra độ phân giải cao `real20` gốc, chiến lược Overlapping Hann Tiling giữ đỉnh VRAM ở **4,049 MB** và cải thiện mạnh chất lượng cảm nhận (**LPIPS 0.1788** so với **0.2414** của phương pháp thu nhỏ ảnh thông thường).
 
@@ -56,7 +56,7 @@ trong đó $\rho(\cdot)$ khuyến khích độ thưa gradient bậc 1 (threshold
 ### 2.2. Hướng học sâu (Deep Learning)
 1. **DSRNet (ICCV 2023):** Xây dựng kiến trúc hai luồng song song (**Dual-Stream**) tương tác lẫn nhau thông qua các khối `MuGIBlock` (Mutual Gated Interaction) và trích xuất đặc trưng đa tỷ lệ từ `VGG19`, kèm module ước lượng phần dư `LRM` để xử lý sai lệch ngoài mô hình cộng tuyến tính thuần túy.
 2. **DSIT (NeurIPS 2024):** Nâng cấp thành **Dual-Stream Interactive Transformer**, kết hợp hai nhánh trích xuất tiên nghiệm: `Swin-Large-384` (nắm bắt ngữ cảnh toàn cục) và `LocalFeatureExtractor` tích chập (giữ chi tiết cục bộ), tương tác qua `DualAttentionInteractiveBlock` (tự chú ý cửa sổ nội luồng + chéo luồng `window_size=12`).
-3. **RDNet (CVPR 2025 / NTIRE 2025 Winner):** Dựa trên nguyên lý **Nút thắt thông tin (Information Bottleneck)** — các mạng sâu thông thường dễ làm mất thông tin ngữ nghĩa cấp cao khi đi qua nhiều tầng nén. RDNet dùng bộ mã hóa khả nghịch (**Reversible Encoder** nhiều cột `SubNet` dựa trên `ReverseFunction`, tái tính toán activation khi lan truyền ngược nên rất tiết kiệm VRAM) kết hợp `FocalNet` backbone và bộ sinh prompt nhận biết tỷ lệ truyền qua (`PretrainedConvNext` $\rightarrow$ `prompt_alpha`).
+3. **RDNet (CVPR 2025 — đội X-Reflection giành giải Nhất NTIRE 2025 với RDNet+):** Dựa trên nguyên lý **Nút thắt thông tin (Information Bottleneck)** — các mạng sâu thông thường dễ làm mất thông tin ngữ nghĩa cấp cao khi đi qua nhiều tầng nén. RDNet dùng bộ mã hóa khả nghịch (**Reversible Encoder** nhiều cột `SubNet` dựa trên `ReverseFunction`, tái tính toán activation khi lan truyền ngược nên rất tiết kiệm VRAM) kết hợp `FocalNet` backbone và bộ sinh prompt nhận biết tỷ lệ truyền qua (`PretrainedConvNext` $\rightarrow$ `prompt_alpha`).
 
 ### 2.3. Đóng góp đề xuất: Training-Free Adaptive Pipeline (Ours)
 Quan sát thực nghiệm cho thấy 2 hạn chế rõ rệt của các mô hình DL có sẵn khi áp dụng thực tế:
@@ -77,7 +77,7 @@ Chúng tôi xây dựng **Adaptive Pipeline** thuần xử lý ảnh bọc ngoà
 
 ### 2.4. Độ đo đánh giá
 - **PSNR (dB) $\uparrow$** và **SSIM $\uparrow$**: Tính trên ảnh RGB `uint8` `[0, 255]` (`Bandwise` SSIM theo chuẩn mã nguồn chính thức của `XReflection` để đồng nhất và công bằng).
-- **LPIPS (AlexNet) $\downarrow$**: Đo khoảng cách cảm nhận thị giác trong không gian đặc trưng sâu (càng nhỏ càng giống ảnh thật về mặt chi tiết và kết cấu).
+- **LPIPS (AlexNet v0.1) $\downarrow$**: Đo khoảng cách cảm nhận thị giác trong không gian đặc trưng sâu (càng nhỏ càng giống ảnh thật về mặt chi tiết và kết cấu).
 
 ---
 

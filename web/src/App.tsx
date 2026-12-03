@@ -14,18 +14,136 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import {
+  extractClipboardEventImage,
+  readImageFromClipboard,
+} from "@/lib/clipboard"
 import type {
   ExampleItem,
   HealthInfo,
   SelectedImageSource,
 } from "@/types/sirr"
 
+function isEditableElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  if (target.tagName === "TEXTAREA") return true
+  if (
+    target.tagName === "INPUT" &&
+    (target as HTMLInputElement).type !== "file"
+  ) {
+    return true
+  }
+  return false
+}
+
 export function App() {
   const { theme, setTheme } = useTheme()
+  const [activeTab, setActiveTab] = React.useState("single")
   const [health, setHealth] = React.useState<HealthInfo | null>(null)
   const [examples, setExamples] = React.useState<ExampleItem[]>([])
   const [sharedSource, setSharedSource] =
     React.useState<SelectedImageSource | null>(null)
+  const [pasteNotice, setPasteNotice] = React.useState<string | null>(null)
+  const blobUrlRef = React.useRef<string | null>(null)
+  const lastPasteHandledRef = React.useRef(0)
+  const noticeTimerRef = React.useRef<number | null>(null)
+
+  const showPasteNotice = React.useCallback((msg: string) => {
+    setPasteNotice(msg)
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current)
+    }
+    noticeTimerRef.current = window.setTimeout(() => {
+      setPasteNotice(null)
+      noticeTimerRef.current = null
+    }, 2800)
+  }, [])
+
+  const handleSourceChange = React.useCallback(
+    (next: SelectedImageSource | null) => {
+      if (blobUrlRef.current && blobUrlRef.current !== next?.previewUrl) {
+        URL.revokeObjectURL(blobUrlRef.current)
+        blobUrlRef.current = null
+      }
+      if (next?.kind === "file" && next.previewUrl.startsWith("blob:")) {
+        blobUrlRef.current = next.previewUrl
+      }
+      setPasteNotice(null)
+      setSharedSource(next)
+    },
+    []
+  )
+
+  const applyPastedFile = React.useCallback(
+    (file: File) => {
+      const previewUrl = URL.createObjectURL(file)
+      handleSourceChange({
+        kind: "file",
+        file,
+        previewUrl,
+        label: file.name,
+      })
+      setActiveTab((tab) => (tab === "benchmark" ? "single" : tab))
+    },
+    [handleSourceChange]
+  )
+
+  const handlePasteFromClipboard = React.useCallback(async () => {
+    const file = await readImageFromClipboard()
+    if (file) {
+      applyPastedFile(file)
+    } else {
+      showPasteNotice("Clipboard chưa có ảnh")
+    }
+  }, [applyPastedFile, showPasteNotice])
+
+  React.useEffect(() => {
+    return () => {
+      if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current)
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current)
+      }
+    }
+  }, [])
+
+  React.useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if (isEditableElement(e.target)) return
+      const file = extractClipboardEventImage(e.clipboardData)
+      if (file) {
+        lastPasteHandledRef.current = Date.now()
+        e.preventDefault()
+        applyPastedFile(file)
+        return
+      }
+      lastPasteHandledRef.current = Date.now()
+      void handlePasteFromClipboard()
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        !(e.ctrlKey || e.metaKey) ||
+        e.altKey ||
+        e.key.toLowerCase() !== "v"
+      ) {
+        return
+      }
+      if (isEditableElement(e.target)) return
+      window.setTimeout(() => {
+        if (Date.now() - lastPasteHandledRef.current > 120) {
+          void handlePasteFromClipboard()
+        }
+      }, 60)
+    }
+
+    document.addEventListener("paste", onPaste, true)
+    window.addEventListener("keydown", onKeyDown, true)
+    return () => {
+      document.removeEventListener("paste", onPaste, true)
+      window.removeEventListener("keydown", onKeyDown, true)
+    }
+  }, [applyPastedFile, handlePasteFromClipboard])
 
   React.useEffect(() => {
     fetch("/api/health")
@@ -41,7 +159,7 @@ export function App() {
         if (data?.items?.length) {
           setExamples(data.items)
           const first = data.items[0]
-          setSharedSource({
+          handleSourceChange({
             kind: "example",
             example: first,
             previewUrl: first.image_url,
@@ -50,7 +168,7 @@ export function App() {
         }
       })
       .catch(() => {})
-  }, [])
+  }, [handleSourceChange])
 
   const isDark =
     theme === "dark" ||
@@ -64,7 +182,11 @@ export function App() {
 
   return (
     <TooltipProvider>
-      <Tabs defaultValue="single" className="min-h-svh gap-0 bg-background">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="min-h-svh gap-0 bg-background"
+      >
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b bg-card/90 px-4 backdrop-blur-sm">
           <div className="flex items-center gap-2.5">
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -115,7 +237,8 @@ export function App() {
           <SingleStudio
             examples={examples}
             source={sharedSource}
-            onSourceChange={setSharedSource}
+            onSourceChange={handleSourceChange}
+            pasteNotice={pasteNotice}
           />
         </TabsContent>
 
@@ -123,7 +246,8 @@ export function App() {
           <CompareStudio
             examples={examples}
             source={sharedSource}
-            onSourceChange={setSharedSource}
+            onSourceChange={handleSourceChange}
+            pasteNotice={pasteNotice}
           />
         </TabsContent>
 

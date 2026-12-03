@@ -1,0 +1,53 @@
+<section id="setup" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Thực nghiệm</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Môi trường thực nghiệm và giao thức đo</h2>
+<div style="display:flex;gap:56px;width:1664px">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px;width:804px">
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Phần cứng và phần mềm</h3>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">GPU</p>
+<p style="font-size:32px;line-height:1.3">RTX 5060 Ti 16 GB, Blackwell sm_120</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">CPU và RAM</p>
+<p style="font-size:32px;line-height:1.3">Core i5-14400F, 10 nhân 16 luồng · 31.8 GB</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">Phần mềm</p>
+<p style="font-size:32px;line-height:1.3">Python 3.12.14 · PyTorch 2.9.1+cu128</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">Toolbox</p>
+<p style="font-size:32px;line-height:1.3">XReflection 0.0.1a0, checkpoint chính thức</p>
+</div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px;width:804px">
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Dữ liệu và giao thức đo</h3>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">Tập kiểm thử</p>
+<p style="font-size:32px;line-height:1.3">494 cặp ảnh có ground truth thuộc 5 tập chuẩn</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">Ảnh độ phân giải cao</p>
+<p style="font-size:32px;line-height:1.3">20 cặp real20 gốc, tới 3456 × 2304 px</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">Thời gian nạp model</p>
+<p style="font-size:32px;line-height:1.3">Tách riêng, đo trước khi tính thời gian suy luận</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">Đo thời gian</p>
+<p style="font-size:32px;line-height:1.3">3 lần warm-up và đồng bộ CUDA; RS đo CPU 1 luồng 1,693.5 ms/ảnh</p>
+</div>
+</div>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Real20 20 · SIR2-Objects 200 · SIR2-PostCard 199 · SIR2-Wild 55 · Nature 20</p>
+<p style="font-size:24px">07 / 18</p>
+</div>
+<aside>Toàn bộ thực nghiệm chạy trên một máy: GPU RTX 5060 Ti 16 GB và CPU i5-14400F. Vì so sánh CPU với GPU rất dễ thiếu công bằng, em tách riêng ba việc. Thứ nhất, thời gian nạp model không tính vào thời gian suy luận. Thứ hai, các mạng học sâu chạy ba lần warm-up rồi mới bấm giờ, có đồng bộ CUDA. Thứ ba, Relative Smoothness chạy trên CPU, báo cáo con số một luồng là 1.69 giây mỗi ảnh; khi chạy song song 12 tiến trình để kịp 494 ảnh thì thời gian mỗi ảnh bị chia tải, nên con số đó không dùng để so sánh.</aside>
+</section>

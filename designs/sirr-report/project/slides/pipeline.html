@@ -1,0 +1,31 @@
+<section id="pipeline" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Đóng góp đề xuất</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Cấu trúc Adaptive Pipeline</h2>
+<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:24px;width:1664px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">01</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Ghép ô chồng lấn</h3>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:680px">Chia lưới với overlap 64 px, trộn bằng cửa sổ Hann 2D nên không lộ đường ghép ở ảnh lớn.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">02</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Tăng cường lúc suy luận</h3>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:680px">TTA lấy trung bình dự đoán qua phép lật ngang hai hướng hoặc bốn hướng dihedral.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">03</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Chạy lặp nhiều lượt</h3>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:680px">Hai lượt liên tiếp làm sạch sâu hơn các vệt phản xạ mạnh trên ảnh chụp điện thoại.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">04</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Mặt nạ mềm Guided Filter</h3>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:680px">Vùng sạch phản xạ giữ nguyên ảnh gốc, vùng có phản xạ nhận kết quả của mạng học sâu.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Training-free · bọc ngoài DSRNet, DSIT hoặc RDNet · không huấn luyện lại</p>
+<p style="font-size:24px">06 / 18</p>
+</div>
+<aside>Đây là phần đóng góp chính. Hai điểm yếu của mạng học sâu khi dùng thực tế: vùng nền sạch không có phản xạ vẫn bị làm mượt nhẹ hoặc lệch màu; ảnh độ phân giải lớn nếu thu nhỏ thì mất chi tiết, còn chạy thẳng thì tràn bộ nhớ. Bốn thành phần giải quyết đúng bốn việc: ghép ô chồng lấn cho ảnh lớn, TTA giảm bất đối xứng ngẫu nhiên, chạy hai lượt để làm sạch vệt mạnh, và mặt nạ mềm giữ nguyên vùng không bị phản xạ. Toàn bộ là xử lý ảnh thuần, không huấn luyện lại, nên bọc được ngoài bất kỳ backbone nào.</aside>
+</section>

@@ -8,11 +8,14 @@ from __future__ import annotations
 
 import base64
 import csv
+import gc
+import io
 import sys
 import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote
 
 import cv2
 import numpy as np
@@ -21,6 +24,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
+from PIL import Image, ImageGrab
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -28,6 +32,14 @@ if str(ROOT) not in sys.path:
 
 from src.eval.metrics import to_uint8_rgb
 from src.methods.adaptive_pipeline import AdaptiveConfig, run_adaptive_pipeline
+from src.methods.gensirr_backend import (
+    clear_hf_token,
+    get_gensirr_status,
+    run_gensirr_hf_space,
+    run_gensirr_local,
+    save_hf_token,
+    unload_local_gensirr,
+)
 from src.methods.relative_smoothness import separate_relative_smoothness
 from src.methods.xreflection_wrapper import XReflectionModelWrapper
 
@@ -43,13 +55,29 @@ METHOD_META = {
     "dsit": {"label": "DSIT", "tag": "NeurIPS 2024"},
     "dsrnet": {"label": "DSRNet", "tag": "ICCV 2023"},
     "relative_smoothness": {"label": "Relative Smoothness", "tag": "CVPR 2014"},
+    "gensirr": {"label": "GenSIRR", "tag": "CVPR 2026"},
 }
+
+
+def _evict_xreflection_models(keep_key: Optional[str] = None) -> None:
+    """Keep at most one DL model resident on GPU to prevent 16 GB VRAM oversubscription."""
+    removed = False
+    for k in list(_MODEL_CACHE.keys()):
+        if k != keep_key:
+            del _MODEL_CACHE[k]
+            removed = True
+    if removed:
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 
 def get_wrapper(model_key: str) -> XReflectionModelWrapper:
     key = model_key.lower().strip()
     if key not in ("dsrnet", "dsit", "rdnet"):
         raise HTTPException(status_code=400, detail=f"Model không hợp lệ: {model_key}")
+    unload_local_gensirr()
+    _evict_xreflection_models(keep_key=key)
     if key not in _MODEL_CACHE:
         _MODEL_CACHE[key] = XReflectionModelWrapper(key, device=DEVICE)
     return _MODEL_CACHE[key]
@@ -241,35 +269,83 @@ def create_app() -> FastAPI:
 
         return {"overall": overall, "by_dataset": by_dataset, "ablation": ablation}
 
+    @app.get("/api/gensirr/status")
+    def gensirr_status() -> Dict[str, Any]:
+        return get_gensirr_status()
+
+    @app.post("/api/gensirr/token")
+    def set_gensirr_token(token: str = Form(default="")) -> Dict[str, Any]:
+        if token.strip():
+            save_hf_token(token)
+        else:
+            clear_hf_token()
+        return get_gensirr_status()
+
     @app.post("/api/separate")
     async def separate(
         file: Optional[UploadFile] = File(default=None),
         example_id: Optional[str] = Form(default=None),
         method: str = Form(default="adaptive"),
-        backbone: str = Form(default="dsit"),
+        backbone: str = Form(default="rdnet"),
+        passes: int = Form(default=2),
         tta_mode: str = Form(default="hflip"),
-        use_guided_mask: bool = Form(default=True),
+        use_guided_mask: bool = Form(default=False),
         tau_low: float = Form(default=0.01),
         tau_high: float = Form(default=0.06),
-        tile_size: int = Form(default=640),
+        tile_size: int = Form(default=1280),
         boost_reflection: bool = Form(default=True),
+        use_gensirr: bool = Form(default=False),
+        gensirr_backend: str = Form(default="hf_space"),
+        gensirr_steps: int = Form(default=28),
+        gensirr_seed: int = Form(default=42),
+        gensirr_quant: str = Form(default="int4"),
+        hf_token: Optional[str] = Form(default=None),
     ) -> Dict[str, Any]:
         I = await _load_input_rgb01(file, example_id)
         h, w, _ = I.shape
-        mkey = method.lower().strip()
+        mkey = "gensirr" if use_gensirr else method.lower().strip()
         if mkey not in METHOD_META:
             raise HTTPException(status_code=400, detail=f"Phương pháp không hợp lệ: {method}")
 
         if tau_high <= tau_low:
             tau_high = tau_low + 0.01
 
+        n_passes = max(1, min(3, int(passes)))
         mask_url: Optional[str] = None
         mask_mean: Optional[float] = None
         tiled = False
 
         with _INFER_LOCK:
             t0 = time.perf_counter()
-            if mkey == "relative_smoothness":
+            if mkey == "gensirr":
+                backend_key = gensirr_backend.lower().strip()
+                try:
+                    if backend_key == "hf_space":
+                        T, R, gmeta = run_gensirr_hf_space(
+                            I,
+                            steps=int(gensirr_steps),
+                            seed=int(gensirr_seed),
+                            hf_token=hf_token,
+                        )
+                        hw_label = f"HF Space · {gmeta['steps']} steps"
+                    elif backend_key == "local_quantized":
+                        _evict_xreflection_models(keep_key=None)
+                        T, R, gmeta = run_gensirr_local(
+                            I,
+                            steps=int(gensirr_steps),
+                            seed=int(gensirr_seed),
+                            quant=gensirr_quant,
+                            device=DEVICE,
+                        )
+                        hw_label = f"Local {gensirr_quant.upper()} · {gmeta['steps']} steps"
+                    else:
+                        raise HTTPException(status_code=400, detail=f"Backend GenSIRR không hợp lệ: {gensirr_backend}")
+                except FileNotFoundError as exc:
+                    raise HTTPException(status_code=400, detail=str(exc)) from exc
+                except RuntimeError as exc:
+                    raise HTTPException(status_code=502, detail=str(exc)) from exc
+                elapsed = time.perf_counter() - t0
+            elif mkey == "relative_smoothness":
                 T, R, elapsed = separate_relative_smoothness(I)
                 hw_label = "CPU · 2D-FFT"
             elif mkey in ("dsrnet", "dsit", "rdnet"):
@@ -283,6 +359,7 @@ def create_app() -> FastAPI:
                     tile_size=int(tile_size),
                     overlap=64,
                     tta_mode=tta_mode,
+                    passes=n_passes,
                     use_guided_mask=use_guided_mask,
                     tau_low=float(tau_low),
                     tau_high=float(tau_high),
@@ -291,11 +368,14 @@ def create_app() -> FastAPI:
                 T = res["T_final"]
                 R = res["R"]
                 mask_M = res["mask_M"]
-                mask_mean = round(float(mask_M.mean()), 4)
-                mask_url = _encode_png_data_url(_mask_to_colormap_rgb(mask_M))
+                if use_guided_mask:
+                    mask_mean = round(float(mask_M.mean()), 4)
+                    mask_url = _encode_png_data_url(_mask_to_colormap_rgb(mask_M))
                 tiled = max(h, w) > int(tile_size)
                 elapsed = time.perf_counter() - t0
-                hw_label = f"GPU + GF · {wrapper.display_name}"
+                pass_tag = f" · {n_passes}p" if n_passes > 1 else ""
+                gf_tag = " + GF" if use_guided_mask else ""
+                hw_label = f"GPU{gf_tag} · {wrapper.display_name}{pass_tag}"
 
         I_u8 = to_uint8_rgb(I)
         T_u8 = to_uint8_rgb(T)
@@ -311,6 +391,7 @@ def create_app() -> FastAPI:
             "hardware": hw_label,
             "elapsed_ms": round(elapsed * 1000.0, 1),
             "tiled": tiled,
+            "passes": n_passes if mkey == "adaptive" else 1,
             "mask_mean": mask_mean,
             "reflection_mean": round(float(R.mean()), 4),
             "input_url": _encode_png_data_url(I_u8),
@@ -323,15 +404,19 @@ def create_app() -> FastAPI:
     async def compare_all(
         file: Optional[UploadFile] = File(default=None),
         example_id: Optional[str] = Form(default=None),
-        adaptive_backbone: str = Form(default="dsit"),
+        adaptive_backbone: str = Form(default="rdnet"),
+        passes: int = Form(default=2),
+        use_guided_mask: bool = Form(default=False),
         tau_low: float = Form(default=0.01),
         tau_high: float = Form(default=0.06),
+        tile_size: int = Form(default=1280),
         boost_reflection: bool = Form(default=True),
     ) -> Dict[str, Any]:
         I = await _load_input_rgb01(file, example_id)
         h, w, _ = I.shape
         if tau_high <= tau_low:
             tau_high = tau_low + 0.01
+        n_passes = max(1, min(3, int(passes)))
 
         results: List[Dict[str, Any]] = []
         with _INFER_LOCK:
@@ -349,7 +434,7 @@ def create_app() -> FastAPI:
             for mkey in ("dsrnet", "dsit", "rdnet"):
                 wrapper = get_wrapper(mkey)
                 t0 = time.perf_counter()
-                T_m, R_m, _ = _run_dl_or_tiled(wrapper, I, 640 if max(h, w) > 768 else max(h, w))
+                T_m, R_m, _ = _run_dl_or_tiled(wrapper, I, int(tile_size))
                 dt_ms = (time.perf_counter() - t0) * 1000.0
                 results.append({
                     "key": mkey,
@@ -363,10 +448,11 @@ def create_app() -> FastAPI:
 
             best_w = get_wrapper(adaptive_backbone)
             cfg = AdaptiveConfig(
-                tile_size=640,
+                tile_size=int(tile_size),
                 overlap=64,
                 tta_mode="hflip",
-                use_guided_mask=True,
+                passes=n_passes,
+                use_guided_mask=use_guided_mask,
                 tau_low=float(tau_low),
                 tau_high=float(tau_high),
             )
@@ -375,9 +461,9 @@ def create_app() -> FastAPI:
             dt_ours = (time.perf_counter() - t0) * 1000.0
             results.append({
                 "key": "adaptive",
-                "label": f"Adaptive ({best_w.display_name})",
+                "label": f"Adaptive ({best_w.display_name} · {n_passes}p)",
                 "tag": "Ours",
-                "device": "GPU + GF",
+                "device": "GPU + GF" if use_guided_mask else "GPU",
                 "elapsed_ms": round(dt_ours, 1),
                 "t_url": _encode_png_data_url(to_uint8_rgb(res_ours["T_final"])),
                 "r_url": _encode_png_data_url(to_uint8_rgb(np.clip(res_ours["R"] * (2.0 if boost_reflection else 1.0), 0.0, 1.0))),
@@ -389,6 +475,46 @@ def create_app() -> FastAPI:
             "input_url": _encode_png_data_url(to_uint8_rgb(I)),
             "results": results,
         }
+
+    @app.post("/api/clipboard-image")
+    def grab_clipboard_image() -> Response:
+        try:
+            grabbed = ImageGrab.grabclipboard()
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Không đọc được clipboard hệ thống: {exc}") from exc
+
+        pil_img: Optional[Image.Image] = None
+        filename = f"clipboard-{time.strftime('%H%M%S')}.png"
+
+        if isinstance(grabbed, Image.Image):
+            pil_img = grabbed
+        elif isinstance(grabbed, list):
+            for entry in grabbed:
+                p = Path(str(entry))
+                if p.is_file() and p.suffix.lower() in IMAGE_EXTS:
+                    try:
+                        with Image.open(p) as opened:
+                            pil_img = opened.copy()
+                        filename = p.name
+                        break
+                    except Exception:
+                        continue
+
+        if pil_img is None:
+            raise HTTPException(status_code=404, detail="Clipboard chưa có ảnh.")
+
+        if pil_img.mode not in ("RGB", "RGBA"):
+            pil_img = pil_img.convert("RGB")
+        buf = io.BytesIO()
+        pil_img.save(buf, format="PNG")
+        return Response(
+            content=buf.getvalue(),
+            media_type="image/png",
+            headers={
+                "X-Clipboard-Filename": quote(filename),
+                "Cache-Control": "no-store",
+            },
+        )
 
     dist_dir = ROOT / "web" / "dist"
     if dist_dir.exists():
@@ -403,7 +529,10 @@ def create_app() -> FastAPI:
                 return FileResponse(candidate)
             index_file = dist_dir / "index.html"
             if index_file.exists():
-                return HTMLResponse(index_file.read_text(encoding="utf-8"))
+                return HTMLResponse(
+                    index_file.read_text(encoding="utf-8"),
+                    headers={"Cache-Control": "no-store"},
+                )
             raise HTTPException(status_code=404, detail="Không tìm thấy bản build UI.")
 
     return app

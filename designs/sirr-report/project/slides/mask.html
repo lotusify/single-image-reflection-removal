@@ -1,0 +1,25 @@
+<section id="mask" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Phân tích chuyên sâu</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Vai trò hai mặt của mặt nạ Guided Filter</h2>
+<div style="display:flex;gap:48px;width:1664px">
+<div style="display:flex;flex-direction:column;gap:20px;width:1040px">
+<img src="/_blob/7dcad5ef40c92b6b288646e3669e1efb" alt="Minh họa tách lớp ảnh quan sát thành lớp truyền qua và lớp phản xạ, kèm bản đồ mặt nạ Guided Filter" style="width:1040px;height:480px;object-fit:contain;border:1px solid #DCD5C4;border-radius:8px;background:#FBF8F0">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;line-height:1.5;color:#4E5A54;width:1040px">M = clip( (S_guided − τ_low) / (τ_high − τ_low), 0, 1 )</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px;border-top:2px solid #2E6E6A;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Hiệu quả với phản xạ cục bộ</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:540px">SIR2-Wild tăng 26.60 lên 26.81 dB, cộng TTA đạt 26.92 dB. LPIPS trên Nature giảm từ 0.1231 xuống 0.1168.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:2px solid #A04B15;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Giảm nhẹ khi sương phủ toàn khung</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:540px">SIR2-Objects giảm 27.28 xuống 27.03 dB vì ngưỡng thấp giữ lại phần ảnh gốc đã bị phủ mờ.</p>
+</div>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Guided Filter He và cộng sự · radius 16, eps 1e-3, O(N)</p>
+<p style="font-size:24px">12 / 18</p>
+</div>
+<aside>Mặt nạ mềm là thành phần tinh tế nhất, vì nó không luôn có lợi. Cách hoạt động: tính bản đồ cường độ phản xạ thô, lọc giữ cạnh để bám theo biên vật thể, rồi ngưỡng hóa thành mặt nạ trong khoảng 0 đến 1. Vùng sạch, mặt nạ bằng 0, ảnh giữ nguyên bản gốc nên không bị mạng làm mờ. Trên ảnh có phản xạ cục bộ, ví dụ SIR2-Wild, cách này tăng 0.21 dB và kết hợp TTA lên 0.32 dB. Nhưng trên SIR2-Objects, nơi tấm kính phủ sương mờ gần như toàn khung, mặt nạ lại giữ phần ảnh gốc dưới ngưỡng và kéo điểm xuống 0.25 dB. Nghĩa là ngưỡng phải chọn theo loại cảnh.</aside>
+</section>

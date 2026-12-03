@@ -1,0 +1,67 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T14:58:00Z"
+  },
+  "lists": "css",
+  "title": "Khử phản xạ kính từ ảnh đơn",
+  "order": [
+    "cover",
+    "scope",
+    "physics",
+    "relative",
+    "deep",
+    "pipeline",
+    "setup",
+    "results",
+    "perceptual",
+    "ablation",
+    "highres",
+    "mask",
+    "visual",
+    "failure",
+    "phone",
+    "app",
+    "conclusion",
+    "thanks"
+  ],
+  "cover": "cover",
+  "sections": {
+    "s1": {
+      "description": "Đặt vấn đề, mô hình vật lý và phạm vi nghiên cứu.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Relative Smoothness, các mạng học sâu và pipeline đề xuất.",
+      "start": "relative"
+    },
+    "s3": {
+      "description": "Thiết lập đo, kết quả định lượng và nghiên cứu cắt bỏ.",
+      "start": "setup"
+    },
+    "s4": {
+      "description": "Đánh giá trực quan, ca thất bại và ảnh chụp thực tế.",
+      "start": "visual"
+    },
+    "s5": {
+      "description": "Tổng kết ưu nhược điểm và hướng phát triển.",
+      "start": "conclusion"
+    }
+  },
+  "faces": {
+    "lora": {
+      "family": "Lora",
+      "href": "https://fonts.googleapis.com/css2?family=Lora:wght@400..700&display=swap"
+    },
+    "be-vietnam-pro": {
+      "family": "Be Vietnam Pro",
+      "href": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+    }
+  },
+  "designSystems": []
+}

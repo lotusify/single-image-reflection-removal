@@ -1,0 +1,36 @@
+<section id="conclusion" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Kết luận</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Tổng kết và hướng phát triển</h2>
+<div style="display:flex;gap:56px;width:1664px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;width:804px">
+<h3 style="font-size:32px;font-weight:600;line-height:1.2;color:#2E6E6A">Kết quả chính</h3>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #DCD5C4;padding-top:12px">
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:804px">DSIT dẫn đầu trung bình toàn cục 26.46 dB, RDNet thắng cả ba tập cảnh thực và nhanh nhất 338 ms.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #DCD5C4;padding-top:12px">
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:804px">Adaptive Pipeline đạt 26.54 dB, SSIM 0.9178, LPIPS 0.0809, cao nhất bảng chính ở cả ba độ đo.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #DCD5C4;padding-top:12px">
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:804px">Ghép ô Hann xử lý được ảnh tới 3456 × 2304 với đỉnh VRAM 4,049 MB, không lộ đường ghép.</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;width:804px">
+<h3 style="font-size:32px;font-weight:600;line-height:1.2;color:#A04B15">Hướng phát triển</h3>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #DCD5C4;padding-top:12px">
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:804px">GenSIRR CVPR 2026 khuếch tán trên FLUX.1-Kontext-dev, lượng tử INT4 khoảng 6.5 GB VRAM.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #DCD5C4;padding-top:12px">
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:804px">Inpainting có mặt nạ tương tác cho vùng phản xạ đúng tiêu cự, nơi mô hình phân biệt bó tay.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #DCD5C4;padding-top:12px">
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:804px">Kết hợp ngữ cảnh ánh sáng toàn cục với chi tiết cục bộ để vá điểm yếu PSNR của ghép ô.</p>
+</div>
+</div>
+</div>
+<p style="background:#14241D;color:#EFEADF;padding:28px 36px;border-radius:10px;font-size:32px;line-height:1.35;width:1592px">Đóng góp của chuyên đề: một pipeline training-free nâng đồng thời ba độ đo, cùng một đánh giá trung thực theo từng loại cảnh thay vì một con số trung bình.</p>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Khử phản xạ kính từ ảnh đơn</p>
+<p style="font-size:24px">17 / 18</p>
+</div>
+<aside>Tổng kết ba kết quả chính. Một, không có mô hình nào thắng mọi tập: DSIT giỏi ảnh studio, RDNet giỏi cảnh thực và rẻ nhất. Hai, pipeline đề xuất đạt cao nhất bảng chính ở cả ba độ đo, nhờ TTA và mặt nạ mềm, đổi lại thời gian gấp đôi. Ba, ghép ô Hann giải quyết được ảnh lớn mà không tràn bộ nhớ và không lộ đường ghép. Về hướng phát triển, giới hạn rõ nhất là phản xạ sắc nét và vùng bão hòa: đó là lúc cần mô hình tạo sinh có hiểu biết ngữ nghĩa như GenSIRR, hoặc inpainting có mặt nạ do người dùng khoanh. Hướng thứ ba là kết hợp ngữ cảnh toàn cục với chi tiết cục bộ để cải thiện PSNR cho ảnh lớn.</aside>
+</section>

@@ -1,0 +1,28 @@
+<section id="perceptual" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Chất lượng cảm nhận</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Chất lượng cảm nhận và chi phí suy luận</h2>
+<img src="/_blob/bc1a3e445211722931968fad6aefb617" alt="Biểu đồ LPIPS và biểu đồ đánh đổi độ chính xác với thời gian suy luận của năm phương pháp" style="width:1240px;height:470px;object-fit:contain;border:1px solid #DCD5C4;border-radius:8px;background:#FBF8F0">
+<div style="display:flex;gap:32px;width:1664px">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;border-top:2px solid #A04B15;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">LPIPS tốt nhất</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67">RDNet 0.0813 so với DSIT 0.0821 và DSRNet 0.0901.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;border-top:2px solid #A04B15;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Nhanh nhất</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67">RDNet 338 ms, nhanh gấp 1.73 lần DSIT và 2.23 lần DSRNet.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;border-top:2px solid #A04B15;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Nhẹ bộ nhớ nhất</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67">RDNet 1,737 MB, chưa bằng một nửa DSIT 3,959 MB.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;border-top:2px solid #2E6E6A;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Ours đổi thời gian</p>
+<p style="font-size:24px;line-height:1.4;color:#616C67">0.0809 LPIPS nhưng 1,161 ms, gấp đôi DSIT.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">LPIPS thấp hơn là tốt hơn · trục thời gian theo thang logarit</p>
+<p style="font-size:24px">09 / 18</p>
+</div>
+<aside>PSNR và SSIM chưa kể hết câu chuyện, vì ảnh có thể đạt điểm số cao mà trông vẫn bết. LPIPS đo khoảng cách trong không gian đặc trưng sâu nên gần với cảm nhận mắt hơn. Kết quả: RDNet dẫn đầu LPIPS trong ba mạng gốc và cũng nhanh nhất. Biểu đồ bên phải đặt độ chính xác lên trục tung và thời gian lên trục hoành theo thang logarit, nên vùng lý tưởng là góc trên trái. RDNet nằm gần đó nhất. Adaptive Pipeline chỉ nhỉnh hơn về LPIPS nhưng tốn gấp đôi thời gian, nên khi triển khai thật phải cân nhắc.</aside>
+</section>

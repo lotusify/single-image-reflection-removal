@@ -1,0 +1,31 @@
+<section id="phone" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Ảnh chụp thực tế</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Thử nghiệm trên ảnh chụp điện thoại</h2>
+<div style="display:flex;gap:32px;width:1664px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">Case 01 · tủ kính cây cảnh</p>
+<p style="font-size:32px;line-height:1.4;color:#182521;width:700px">RDNet vượt DSIT rõ rệt. Gói mặc định xóa sạch lớp sương trên lá và vệt chói trên giỏ bạc mà không bệt màu.</p>
+<p style="font-size:24px;line-height:1.45;color:#616C67;width:700px">Còn sót: bóng ô tô đỗ ngoài đường trong hốc tối phía trên cùng.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">Case 02 · tủ kính bảo tàng</p>
+<p style="font-size:32px;line-height:1.4;color:#182521;width:700px">Xóa tốt lớp sương mờ phía bên trái tủ kính, màu sắc giữ được độ tự nhiên.</p>
+<p style="font-size:24px;line-height:1.45;color:#616C67;width:700px">Còn sót: bản đồ Việt Nam và chân dung phản chiếu sắc nét trên tường xám.</p>
+</div>
+</div>
+<div style="display:flex;gap:56px;width:1664px;border-top:2px solid #A04B15;padding-top:24px">
+<div style="display:flex;flex-direction:column;gap:6px;width:790px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Vì sao còn sót</p>
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:790px">Nền tối gần như đen nên T xấp xỉ 0 và I xấp xỉ R. Mạng phân biệt không tự quyết định xóa vật thể phản xạ để điền màu đen.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;width:790px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Ý nghĩa học thuật</p>
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:790px">Phản xạ đúng tiêu cự và có ngữ nghĩa giống vật thật là giới hạn của nhóm mô hình phân biệt, cần hướng tạo sinh.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Không có ground truth nên chỉ đánh giá định tính, không tính PSNR hay SSIM</p>
+<p style="font-size:24px">15 / 18</p>
+</div>
+<aside>Phần này là ảnh em tự chụp bằng điện thoại nên không có ground truth, vì vậy tuyệt đối không tính PSNR hay SSIM, chỉ đánh giá bằng mắt. Ca thứ nhất là tủ kính trưng bày cây cảnh: gói mặc định dùng RDNet chạy hai lượt với TTA xóa sạch lớp sương và vệt chói, giữ được màu lá. Chỉ còn một vệt bóng ô tô trong hốc tối phía trên. Ca thứ hai là tủ kính bảo tàng: sương mờ bên trái được xóa tốt, nhưng bản đồ Việt Nam phản chiếu sắc nét thì không xóa được. Nguyên nhân rất vật lý: ở vùng nền đen, T gần bằng 0 nên ảnh quan sát gần như chính là ảnh phản xạ, và một mô hình hồi quy không dám xóa vật thể để điền màu đen.</aside>
+</section>

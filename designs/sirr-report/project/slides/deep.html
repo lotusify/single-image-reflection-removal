@@ -1,0 +1,38 @@
+<section id="deep" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Hướng học sâu</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Kiến trúc DSRNet DSIT và RDNet</h2>
+<div style="display:flex;gap:32px;width:1664px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:40px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:32px;color:#182521">DSRNet</p>
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">ICCV 2023</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:450px">Hai luồng tương tác qua MuGIBlock, đặc trưng đa tỷ lệ VGG19 và module phần dư LRM.</p>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:44px;font-weight:600;line-height:1;color:#182521">25.60</p>
+<p style="font-size:24px;color:#616C67">dB · 3,020 MB · 755.6 ms</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:40px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:32px;color:#182521">DSIT</p>
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">NeurIPS 2024</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:450px">Transformer hai luồng, kết hợp Swin-Large-384 với nhánh tích chập cục bộ.</p>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:44px;font-weight:600;line-height:1;color:#182521">26.46</p>
+<p style="font-size:24px;color:#616C67">dB · 3,959 MB · 584.8 ms</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:12px;padding:40px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:32px;color:#182521">RDNet</p>
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#A04B15">CVPR 2025</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:450px">Bộ mã hóa khả nghịch nhiều cột chống nút thắt thông tin, kèm prompt tỷ lệ truyền qua.</p>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:44px;font-weight:600;line-height:1;color:#182521">26.17</p>
+<p style="font-size:24px;color:#616C67">dB · 1,737 MB · 338.3 ms</p>
+</div>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Wrapper tự viết nạp trực tiếp .ckpt và reflect-pad kích thước lên bội số 32</p>
+<p style="font-size:24px">05 / 18</p>
+</div>
+<aside>Ba mạng học sâu đại diện cho ba thế hệ. DSRNet năm 2023 dùng hai luồng tương tác và một module ước lượng phần dư để bù các hiệu ứng ngoài mô hình cộng tuyến tính. DSIT năm 2024 thay khối tích chập bằng transformer, kết hợp nhánh cửa sổ lớn với nhánh cục bộ. RDNet năm 2025, vô địch NTIRE, dùng bộ mã hóa khả nghịch để không mất thông tin khi nén, nhờ vậy tiết kiệm bộ nhớ. Điều đáng nói: toolbox gốc không có script suy luận cho một ảnh, nên em phải tự viết wrapper, nạp thẳng checkpoint và xử lý ba lỗi nội bộ của thư viện.</aside>
+</section>

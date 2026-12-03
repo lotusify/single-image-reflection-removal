@@ -1,0 +1,31 @@
+<section id="relative" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; padding:128px 128px 160px; background:#f6f3eb">
+  <p style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:#a04b15">Hướng truyền thống</p>
+  <h2 style="width:1500px; font-family:Lora, Georgia, serif; font-size:72px; font-weight:600; line-height:1.08; letter-spacing:-1px; color:#182521">Độ mượt tương đối và bộ giải 2D-FFT</h2>
+  <div style="width:1664px; display:flex; flex-direction:row; gap:56px">
+    <div style="width:960px; display:flex; flex-direction:column; gap:28px; flex:1">
+      <h3 style="font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:32px; font-weight:600; line-height:1.2; color:#182521">Giả định của Li và Brown</h3>
+      <p style="width:960px; font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:32px; line-height:1.45; color:#4e5a54">Camera lấy nét vào cảnh sau kính nên T có cạnh sắc nét; lớp phản xạ nằm ngoài vùng lấy nét nên mượt bậc hai hơn hẳn.</p>
+      <div style="width:960px; display:flex; flex-direction:column; padding:28px 32px; background:#efead9; border:1px solid #dcd5c4; border-radius:8px">
+        <p style="font-family:'JetBrains Mono', monospace; font-size:24px; line-height:1.6; color:#182521">min Σ ρ(∇T) + λ‖∇²(I − T)‖²&nbsp;&nbsp;với 0 ≤ T ≤ I</p>
+      </div>
+      <ul style="width:940px; font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:32px; line-height:1.5; color:#4e5a54">
+        <li>Giải bằng HQS kết hợp 2D-FFT, mỗi vòng lặp O(N log N).</li>
+        <li>Biến hộp w_box với γ = 2.0 chống suy giảm thành phần DC.</li>
+        <li>Hậu xử lý match_luminance chống tối ảnh toàn cục.</li>
+      </ul>
+    </div>
+    <div style="width:648px; display:flex; flex-direction:column; gap:24px">
+      <img src="/_blob/d04c764a8427097f57f1106aad7decfc" alt="Biểu đồ độ nhạy lambda và sai lệch độ sáng của Relative Smoothness trên SIR2-Wild" style="width:648px; height:272px; background:#fbf8f0; border:1px solid #dcd5c4; border-radius:8px; object-fit:contain">
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <p style="font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:24px; color:#616c67">SIR2-Wild, 55 ảnh</p>
+        <p style="font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:32px; line-height:1.35; color:#182521">λ = 50 mặc định đạt 22.19 dB. Tăng λ = 200 lên 22.91 dB nhưng vẫn lệch tối −0.0145.</p>
+        <p style="font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:32px; line-height:1.35; color:#a04b15">Chỉ cần cân bằng độ sáng: +0.72 dB.</p>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; right:128px; bottom:64px; left:128px; display:flex; flex-direction:row; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#616c67">Khử phản xạ kính từ ảnh đơn</p>
+    <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#616c67">04 / 18</p>
+  </div>
+  <aside>Phương pháp cổ điển dựa trên một quan sát vật lý: ảnh phản xạ thường mờ vì nằm ngoài tiêu cự, còn cảnh sau kính sắc nét. Hàm mục tiêu vì thế phạt gradient bậc một của lớp truyền qua để giữ cạnh, và phạt gradient bậc hai của lớp phản xạ để ép nó mượt. Nghiệm tìm được bằng tách nửa bậc hai trong miền tần số, chi phí mỗi vòng chỉ O(N log N). Hai lỗi cài đặt đã được xử lý: suy giảm thành phần tần số không nhờ biến hộp, và hiện tượng tối ảnh toàn cục nhờ bước cân bằng độ sáng. Biểu đồ bên phải cho thấy chỉ riêng bước cân bằng độ sáng đã cộng 0.72 dB.</aside>
+</section>

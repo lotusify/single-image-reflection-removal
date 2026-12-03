@@ -11,9 +11,15 @@ interface ImagePickerProps {
   examples: ExampleItem[]
   value: SelectedImageSource | null
   onChange: (next: SelectedImageSource | null) => void
+  pasteNotice?: string | null
 }
 
-export function ImagePicker({ examples, value, onChange }: ImagePickerProps) {
+export function ImagePicker({
+  examples,
+  value,
+  onChange,
+  pasteNotice,
+}: ImagePickerProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
   const [dragActive, setDragActive] = React.useState(false)
 
@@ -118,10 +124,14 @@ export function ImagePicker({ examples, value, onChange }: ImagePickerProps) {
           ) : (
             <div className="flex w-full items-center justify-center gap-2 py-4 text-xs text-muted-foreground">
               <ImageUpIcon className="size-4 text-muted-foreground" />
-              <span>Kéo thả hoặc chọn ảnh qua kính</span>
+              <span>Kéo thả, chọn ảnh hoặc dán từ clipboard</span>
             </div>
           )}
         </div>
+
+        {pasteNotice && (
+          <p className="text-xs text-muted-foreground">{pasteNotice}</p>
+        )}
       </Field>
 
       {examples.length > 0 && (

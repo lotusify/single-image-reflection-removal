@@ -4,9 +4,26 @@ export type MethodKey =
   | "dsit"
   | "dsrnet"
   | "relative_smoothness"
+  | "gensirr"
 
-export type BackboneKey = "dsit" | "rdnet" | "dsrnet"
+export type BackboneKey = "rdnet" | "dsit" | "dsrnet"
 export type TtaMode = "none" | "hflip" | "dihedral4"
+export type GenSirrBackend = "hf_space" | "local_quantized"
+export type GenSirrQuant = "int4" | "fp8"
+
+export interface GenSirrStatus {
+  hf_token_configured: boolean
+  hf_token_masked: string | null
+  hf_space_repo: string
+  local_deps_installed: boolean
+  local_ckpt_path: string
+  local_ckpt_exists: boolean
+  local_configs_ready: boolean
+  local_embeds_ready: boolean
+  local_ready: boolean
+  estimated_download_gb: number
+  download_command: string
+}
 
 export interface HealthInfo {
   status: string
@@ -40,6 +57,7 @@ export interface SeparateResponse {
   hardware: string
   elapsed_ms: number
   tiled: boolean
+  passes?: number
   mask_mean: number | null
   reflection_mean: number
   input_url: string

@@ -200,6 +200,7 @@ class AdaptiveConfig:
     force_tiling: bool = False
     use_hann: bool = True
     tta_mode: str = "hflip"  # 'none' | 'hflip' | 'dihedral4'
+    passes: int = 1  # 1..3 iterative refinement passes
     use_guided_mask: bool = True
     guided_radius: int = 16
     guided_eps: float = 1e-3
@@ -237,7 +238,15 @@ def run_adaptive_pipeline(
             use_hann=cfg.use_hann,
         )
 
-    T_raw, R_hat = infer_with_tta(I, _tile_fn, tta_mode=cfg.tta_mode)
+    n_passes = max(1, min(3, int(cfg.passes)))
+    cur = I
+    cur_r = np.zeros_like(I)
+    for _ in range(n_passes):
+        cur_t, cur_r = infer_with_tta(cur, _tile_fn, tta_mode=cfg.tta_mode)
+        cur = cur_t
+
+    T_raw = cur
+    R_hat = np.clip(I - T_raw, 0.0, 1.0).astype(np.float32) if n_passes > 1 else cur_r
     t_infer = time.perf_counter() - t0
 
     t1 = time.perf_counter()

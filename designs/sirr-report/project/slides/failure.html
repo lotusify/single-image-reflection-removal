@@ -1,0 +1,28 @@
+<section id="failure" data-transition="fade" style="display:flex; flex-direction:row; gap:40px; align-items:start; padding:128px 128px 160px; background:#f6f3eb">
+  <div style="width:760px; display:flex; flex-direction:column; gap:26px">
+    <p style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:#a04b15">Ca thất bại</p>
+    <h2 style="width:760px; font-family:Lora, Georgia, serif; font-size:72px; font-weight:600; line-height:1.08; letter-spacing:-1px; color:#182521">Các ca thất bại tiêu biểu</h2>
+    <div style="display:flex; flex-direction:column; gap:4px">
+      <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#a04b15">SIR2-Wild 028</p>
+      <p style="width:760px; font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4e5a54">Phản xạ sắc nét. RS chỉ 21.10 dB, các mạng học sâu 34.42–35.45 dB, Ours 37.27 dB.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4px">
+      <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#a04b15">Real20 110</p>
+      <p style="width:760px; font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4e5a54">Đèn lóa bão hòa điểm ảnh. Cả năm phương pháp đều thấp: DSRNet 19.32, RDNet 16.33, DSIT 14.61 dB.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4px">
+      <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#a04b15">SIR2-PostCard 159</p>
+      <p style="width:760px; font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4e5a54">Phản xạ trùng pha kết cấu nền. DSIT 19.01, Ours 20.68, RDNet 25.73 dB.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4px">
+      <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#a04b15">Nature 1_2</p>
+      <p style="width:760px; font-family:'Be Vietnam Pro', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4e5a54">Phản xạ bầu trời diện rộng. Mọi phương pháp dừng ở 20.43–21.99 dB, SSIM 0.48–0.52.</p>
+    </div>
+  </div>
+  <img src="/_blob/5268ff1dd19068ce9c59ba29c76140fe" alt="Bốn ca thất bại tiêu biểu kèm khung đỏ đánh dấu vùng quan tâm và ảnh phóng đại" style="width:795px; height:780px; background:#fbf8f0; border:1px solid #dcd5c4; border-radius:8px; object-fit:contain">
+  <div style="position:absolute; right:128px; bottom:64px; left:128px; display:flex; flex-direction:row; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#616c67">Khung đỏ là vùng quan tâm, ảnh phóng đại ở góc</p>
+    <p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#616c67">14 / 18</p>
+  </div>
+  <aside>Bốn ca thất bại này cho thấy hai kiểu hỏng khác nhau. Kiểu thứ nhất hỏng giả định: SIR2-Wild có phản xạ sắc nét, đúng lúc giả định lớp phản xạ mượt bị vi phạm, nên Relative Smoothness chỉ đạt 21 dB trong khi các mạng học sâu vượt 34 dB. Kiểu thứ hai hỏng thông tin: Real20 110 bị đèn lóa đẩy điểm ảnh lên ngưỡng 255, tức là dữ liệu của lớp truyền qua đã bị cắt mất về mặt vật lý, nên mọi mô hình hồi quy đều thấp, kể cả bản của em. Hai ca còn lại là phản xạ trùng pha với kết cấu và phản xạ bầu trời diện rộng, đều là giới hạn của mô hình phân biệt.</aside>
+</section>

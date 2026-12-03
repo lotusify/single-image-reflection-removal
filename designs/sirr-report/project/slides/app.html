@@ -1,0 +1,41 @@
+<section id="app" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Demo</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Ứng dụng demo GlareOff</h2>
+<div style="display:flex;gap:56px;width:1664px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;width:900px">
+<div style="display:flex;flex-direction:column;gap:4px;border-left:3px solid #A04B15;padding-left:20px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Single Studio</p>
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:840px">Thanh trượt trước và sau, xem đồng thời lớp T, lớp R và mặt nạ M. Dán ảnh trực tiếp bằng Ctrl+V.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-left:3px solid #A04B15;padding-left:20px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Compare Studio</p>
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:840px">So sánh song song nhiều phương pháp trên cùng một ảnh, kèm số đo của từng phương pháp.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-left:3px solid #A04B15;padding-left:20px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Quản lý VRAM</p>
+<p style="font-size:24px;line-height:1.45;color:#4E5A54;width:840px">Chỉ giữ một mô hình trên GPU và giải phóng ngay khi đổi mô hình. Đỉnh VRAM còn 2.4 đến 4.0 GB thay vì tràn 15.3 GB.</p>
+</div>
+</div>
+<div style="width:680px;display:flex;flex-direction:column;gap:16px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:4px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:8px;padding:24px 32px;width:680px;align-items:center">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#182521">React 19 · Tailwind v4 · Vite</p>
+<p style="font-size:24px;color:#616C67">Giao diện SPA</p>
+</div>
+<x-shape kind="arrow-down" style="background:#A04B15;width:32px;height:44px"></x-shape>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FBF8F0;border:1px solid #DCD5C4;border-radius:8px;padding:24px 32px;width:680px;align-items:center">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#182521">FastAPI · cổng 7860</p>
+<p style="font-size:24px;color:#616C67">Chín endpoint, phục vụ build tĩnh</p>
+</div>
+<x-shape kind="arrow-down" style="background:#A04B15;width:32px;height:44px"></x-shape>
+<div style="display:flex;flex-direction:column;gap:4px;background:#14241D;border-radius:8px;padding:24px 32px;width:680px;align-items:center">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#EFEADF">DSRNet · DSIT · RDNet</p>
+<p style="font-size:24px;color:#8FA098">GenSIRR là tùy chọn tắt mặc định</p>
+</div>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">Gói 1 mặc định: RDNet full-res, tile 1280, 2 pass, TTA hflip, tắt guided mask</p>
+<p style="font-size:24px">16 / 18</p>
+</div>
+<aside>Ứng dụng demo được viết lại từ Gradio sang kiến trúc web hiện đại: giao diện React 19, backend FastAPI phục vụ cả API và bản build tĩnh. Có ba màn hình chính: Single Studio để kéo thanh trượt trước sau và xem riêng lớp truyền qua, lớp phản xạ, mặt nạ; Compare Studio để so sánh nhiều phương pháp trên cùng một ảnh; và màn hình tra cứu số liệu. Vấn đề kỹ thuật lớn nhất là bộ nhớ: RTX 5060 Ti chỉ có 16 GB, nạp nhiều mô hình cùng lúc là tràn. Em cho ứng dụng chỉ giữ một mô hình trên GPU và giải phóng ngay khi đổi, nhờ vậy đỉnh bộ nhớ ổn định dưới bốn gigabyte.</aside>
+</section>

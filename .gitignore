@@ -28,3 +28,7 @@ web/dist/
 # OS / IDE
 .DS_Store
 Thumbs.db
+
+# Local secrets (HF_TOKEN)
+.env
+.env.local

@@ -41,27 +41,44 @@ interface CompareStudioProps {
   examples: ExampleItem[]
   source: SelectedImageSource | null
   onSourceChange: (next: SelectedImageSource | null) => void
+  pasteNotice?: string | null
 }
 
 export function CompareStudio({
   examples,
   source,
   onSourceChange,
+  pasteNotice,
 }: CompareStudioProps) {
-  const [backbone, setBackbone] = React.useState<BackboneKey>("dsit")
+  const [backbone, setBackbone] = React.useState<BackboneKey>("rdnet")
+  const [passes, setPasses] = React.useState<number>(2)
+  const [useGuidedMask, setUseGuidedMask] = React.useState(false)
   const [tauLow, setTauLow] = React.useState(0.01)
   const [tauHigh, setTauHigh] = React.useState(0.06)
   const [boostReflection, setBoostReflection] = React.useState(true)
 
   const [loading, setLoading] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
-  const [data, setData] = React.useState<CompareResponse | null>(null)
+  const [errorState, setErrorState] = React.useState<{
+    key: string
+    message: string
+  } | null>(null)
+  const [dataState, setDataState] = React.useState<{
+    key: string
+    data: CompareResponse
+  } | null>(null)
   const [activeKey, setActiveKey] = React.useState<MethodKey>("adaptive")
+
+  const currentKey = source?.previewUrl ?? ""
+  const data =
+    dataState && dataState.key === currentKey ? dataState.data : null
+  const error =
+    errorState && errorState.key === currentKey ? errorState.message : null
 
   const handleCompare = async () => {
     if (!source) return
+    const runKey = source.previewUrl
     setLoading(true)
-    setError(null)
+    setErrorState(null)
     try {
       const form = new FormData()
       if (source.kind === "file" && source.file) {
@@ -70,8 +87,11 @@ export function CompareStudio({
         form.append("example_id", source.example.id)
       }
       form.append("adaptive_backbone", backbone)
+      form.append("passes", String(passes))
+      form.append("use_guided_mask", String(useGuidedMask))
       form.append("tau_low", String(tauLow))
       form.append("tau_high", String(tauHigh))
+      form.append("tile_size", "1280")
       form.append("boost_reflection", String(boostReflection))
 
       const resp = await fetch("/api/compare", { method: "POST", body: form })
@@ -80,10 +100,13 @@ export function CompareStudio({
         throw new Error(msg.detail || `Lỗi máy chủ (${resp.status})`)
       }
       const res: CompareResponse = await resp.json()
-      setData(res)
+      setDataState({ key: runKey, data: res })
       setActiveKey("adaptive")
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể chạy so sánh.")
+      setErrorState({
+        key: runKey,
+        message: err instanceof Error ? err.message : "Không thể chạy so sánh.",
+      })
     } finally {
       setLoading(false)
     }
@@ -100,6 +123,7 @@ export function CompareStudio({
               examples={examples}
               value={source}
               onChange={onSourceChange}
+              pasteNotice={pasteNotice}
             />
 
             <Separator />
@@ -116,11 +140,11 @@ export function CompareStudio({
                     if (v.length > 0) setBackbone(v[0] as BackboneKey)
                   }}
                 >
-                  <ToggleGroupItem value="dsit" className="flex-1">
-                    DSIT
-                  </ToggleGroupItem>
                   <ToggleGroupItem value="rdnet" className="flex-1">
                     RDNet
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="dsit" className="flex-1">
+                    DSIT
                   </ToggleGroupItem>
                   <ToggleGroupItem value="dsrnet" className="flex-1">
                     DSRNet
@@ -128,48 +152,79 @@ export function CompareStudio({
                 </ToggleGroup>
               </Field>
 
-              <div className="flex flex-col gap-3 rounded-lg border bg-background p-3">
-                <Field>
-                  <div className="flex items-center justify-between text-xs">
-                    <FieldLabel className="text-xs">tau_low</FieldLabel>
-                    <span className="font-mono text-muted-foreground tabular-nums">
-                      {tauLow.toFixed(3)}
-                    </span>
-                  </div>
-                  <Slider
-                    min={0}
-                    max={0.05}
-                    step={0.005}
-                    value={[tauLow]}
-                    onValueChange={(v) => {
-                      const next = Array.isArray(v) ? v[0] : v
-                      setTauLow(next)
-                      if (tauHigh <= next) {
-                        setTauHigh(Number((next + 0.01).toFixed(3)))
-                      }
-                    }}
-                  />
-                </Field>
+              <Field>
+                <FieldLabel>Số lượt khử (Passes)</FieldLabel>
+                <ToggleGroup
+                  variant="outline"
+                  spacing={0}
+                  className="w-full"
+                  value={[String(passes)]}
+                  onValueChange={(v) => {
+                    if (v.length > 0) setPasses(Number(v[0]))
+                  }}
+                >
+                  <ToggleGroupItem value="1" className="flex-1">
+                    1 lượt
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="2" className="flex-1">
+                    2 lượt
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              </Field>
 
-                <Field>
-                  <div className="flex items-center justify-between text-xs">
-                    <FieldLabel className="text-xs">tau_high</FieldLabel>
-                    <span className="font-mono text-muted-foreground tabular-nums">
-                      {tauHigh.toFixed(3)}
-                    </span>
-                  </div>
-                  <Slider
-                    min={0.01}
-                    max={0.2}
-                    step={0.005}
-                    value={[tauHigh]}
-                    onValueChange={(v) => {
-                      const next = Array.isArray(v) ? v[0] : v
-                      setTauHigh(Math.max(tauLow + 0.005, next))
-                    }}
-                  />
-                </Field>
-              </div>
+              <Field orientation="horizontal" className="justify-between">
+                <FieldLabel htmlFor="cmp-guided-mask">Guided Mask</FieldLabel>
+                <Switch
+                  id="cmp-guided-mask"
+                  checked={useGuidedMask}
+                  onCheckedChange={setUseGuidedMask}
+                />
+              </Field>
+
+              {useGuidedMask && (
+                <div className="flex flex-col gap-3 rounded-lg border bg-background p-3">
+                  <Field>
+                    <div className="flex items-center justify-between text-xs">
+                      <FieldLabel className="text-xs">tau_low</FieldLabel>
+                      <span className="font-mono text-muted-foreground tabular-nums">
+                        {tauLow.toFixed(3)}
+                      </span>
+                    </div>
+                    <Slider
+                      min={0}
+                      max={0.05}
+                      step={0.005}
+                      value={[tauLow]}
+                      onValueChange={(v) => {
+                        const next = Array.isArray(v) ? v[0] : v
+                        setTauLow(next)
+                        if (tauHigh <= next) {
+                          setTauHigh(Number((next + 0.01).toFixed(3)))
+                        }
+                      }}
+                    />
+                  </Field>
+
+                  <Field>
+                    <div className="flex items-center justify-between text-xs">
+                      <FieldLabel className="text-xs">tau_high</FieldLabel>
+                      <span className="font-mono text-muted-foreground tabular-nums">
+                        {tauHigh.toFixed(3)}
+                      </span>
+                    </div>
+                    <Slider
+                      min={0.01}
+                      max={0.2}
+                      step={0.005}
+                      value={[tauHigh]}
+                      onValueChange={(v) => {
+                        const next = Array.isArray(v) ? v[0] : v
+                        setTauHigh(Math.max(tauLow + 0.005, next))
+                      }}
+                    />
+                  </Field>
+                </div>
+              )}
 
               <Field orientation="horizontal" className="justify-between">
                 <FieldLabel htmlFor="cmp-boost-r">Tăng sáng R (2x)</FieldLabel>

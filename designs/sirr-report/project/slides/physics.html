@@ -1,0 +1,38 @@
+<section id="physics" data-transition="fade" style="background:#132019;color:#EFEADF;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#E09A5E;text-transform:uppercase">Cơ sở vật lý</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px;color:#F4F1E8">Mô hình vật lý và tính ill-posed</h2>
+<p style="font-family:'Lora',Georgia,serif;font-size:120px;font-weight:400;line-height:1;letter-spacing:2px;color:#F4F1E8">I = T + R</p>
+<div style="display:flex;gap:48px;width:1500px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#E09A5E">I</p>
+<p style="font-size:32px;line-height:1.3;color:#EFEADF">Ảnh quan sát qua kính</p>
+<p style="font-size:24px;color:#8FA098">H × W × 3</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7FB5AD">T</p>
+<p style="font-size:32px;line-height:1.3;color:#EFEADF">Lớp truyền qua, cần giữ</p>
+<p style="font-size:24px;color:#8FA098">Transmission layer</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#E09A5E">R</p>
+<p style="font-size:32px;line-height:1.3;color:#EFEADF">Lớp phản xạ, cần loại</p>
+<p style="font-size:24px;color:#8FA098">Reflection layer</p>
+</div>
+</div>
+<hr style="border-top:1px solid #2E443A;width:1664px">
+<div style="display:flex;gap:56px;width:1664px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:32px;font-weight:600;line-height:1.2;color:#F4F1E8">Vì sao ill-posed</h3>
+<p style="font-size:32px;line-height:1.4;color:#A8B5AE;width:760px">Mỗi điểm ảnh chỉ có 3 phương trình màu, nhưng phải tìm 2 ẩn vector T và R. Số ẩn gấp đôi số phương trình nên lời giải không duy nhất.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:32px;font-weight:600;line-height:1.2;color:#F4F1E8">Hệ quả cho mọi phương pháp</h3>
+<p style="font-size:32px;line-height:1.4;color:#A8B5AE;width:760px">Bắt buộc bổ sung tiên nghiệm thống kê về cấu trúc ảnh tự nhiên, hoặc học phân phối của cặp T và R từ dữ liệu.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#7E8C84">
+<p style="font-size:24px">Dạng tổng quát I = αT + βR · DSRNet thêm phần dư R_r · GenSIRR trộn trong không gian tiềm ẩn</p>
+<p style="font-size:24px">03 / 18</p>
+</div>
+<aside>Mô hình hình thành ảnh chỉ gồm một phép cộng: ảnh quan sát bằng lớp truyền qua cộng lớp phản xạ. Ở dạng tổng quát có thêm hệ số truyền qua và hệ số phản xạ. Điểm mấu chốt là tính ill-posed: với ba kênh màu, mỗi điểm ảnh chỉ cho ba phương trình, trong khi cần tìm hai ảnh ẩn, tức là gấp đôi số ẩn. Không có thêm ràng buộc thì vô số nghiệm cùng thỏa mãn. Vì thế hướng cổ điển dùng tiên nghiệm về độ mượt, hướng học sâu học phân phối từ dữ liệu, còn DSRNet bổ sung phần dư để mô hình hóa các hiệu ứng phi tuyến như bão hòa điểm ảnh.</aside>
+</section>

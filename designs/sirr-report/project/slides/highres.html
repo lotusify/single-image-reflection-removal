@@ -1,0 +1,53 @@
+<section id="highres" data-transition="fade" style="background:#F6F3EB;color:#182521;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:#A04B15;text-transform:uppercase">Ảnh độ phân giải cao</p>
+<h2 style="font-family:'Lora',Georgia,serif;font-size:72px;font-weight:600;line-height:1.08;letter-spacing:-1px;width:1500px">Ảnh độ phân giải cao và nghịch lý PSNR</h2>
+<table style="font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:24px;width:1664px;border:1px solid #DCD5C4">
+<tr style="background:#E7E0D0;color:#3D4A44">
+<th style="width:36%;text-align:left;font-weight:600">Chiến lược suy luận, backbone DSIT</th>
+<th style="width:13%;text-align:center;font-weight:600">PSNR dB</th>
+<th style="width:13%;text-align:center;font-weight:600">SSIM</th>
+<th style="width:13%;text-align:center;font-weight:600">LPIPS</th>
+<th style="width:13%;text-align:center;font-weight:600">ms / ảnh</th>
+<th style="width:12%;text-align:center;font-weight:600">VRAM MB</th>
+</tr>
+<tr>
+<td style="width:36%;text-align:left">Thu nhỏ rồi phóng lại, tối đa 512 px</td>
+<td style="width:13%;text-align:center">24.20</td>
+<td style="width:13%;text-align:center">0.7879</td>
+<td style="width:13%;text-align:center">0.2414</td>
+<td style="width:13%;text-align:center">499</td>
+<td style="width:12%;text-align:center">4,055</td>
+</tr>
+<tr>
+<td style="width:36%;text-align:left">Ghép ô không chồng lấn, 512 px</td>
+<td style="width:13%;text-align:center">22.97</td>
+<td style="width:13%;text-align:center">0.7998</td>
+<td style="width:13%;text-align:center">0.1791</td>
+<td style="width:13%;text-align:center">5,736</td>
+<td style="width:12%;text-align:center">4,049</td>
+</tr>
+<tr style="background:#EFEAD9">
+<td style="width:36%;text-align:left;color:#2E6E6A">Ghép ô chồng lấn Hann, overlap 64</td>
+<td style="width:13%;text-align:center">22.93</td>
+<td style="width:13%;text-align:center;color:#2E6E6A">0.8007</td>
+<td style="width:13%;text-align:center;color:#2E6E6A">0.1788</td>
+<td style="width:13%;text-align:center">6,815</td>
+<td style="width:12%;text-align:center">4,049</td>
+</tr>
+</table>
+<div style="display:flex;gap:56px;width:1664px">
+<div style="display:flex;flex-direction:column;gap:8px;width:790px;border-top:2px solid #A04B15;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Điểm số cao nhờ làm mượt</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:790px">Thu nhỏ rồi phóng lại cho PSNR cao nhất, nhưng bộ lọc nội suy xóa chi tiết tần số cao nên LPIPS xấu đi rõ rệt.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;width:790px;border-top:2px solid #2E6E6A;padding-top:16px">
+<p style="font-size:32px;font-weight:600;line-height:1.2">Giữ nét nhờ ghép ô</p>
+<p style="font-size:32px;line-height:1.4;color:#4E5A54;width:790px">Ghép ô Hann giữ SSIM và LPIPS tốt nhất, chặn VRAM ở 4,049 MB, nhưng mất ngữ cảnh sáng toàn cục nên PSNR thấp hơn.</p>
+</div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:24px;color:#616C67">
+<p style="font-size:24px">20 cặp real20 gốc, tới 3456 × 2304 px</p>
+<p style="font-size:24px">11 / 18</p>
+</div>
+<aside>Bài kiểm tra này dùng 20 ảnh gốc của Real20, kích thước tới 3456 nhân 2304. Ba chiến lược cho ba kết quả trái ngược nhau, và đây là bài học quan trọng nhất của chuyên đề. Thu nhỏ rồi phóng lại đạt PSNR cao nhất, nhưng đó là ảo giác: bộ lọc nội suy làm mượt nhiễu, ăn điểm số, trong khi chi tiết thật đã mất, nên LPIPS xấu gần gấp rưỡi. Ghép ô giữ được độ nét và chặn bộ nhớ ở bốn gigabyte, nhưng vì xử lý từng ô nên mất ngữ cảnh ánh sáng toàn cục, PSNR thấp hơn. Kết luận: không nên chọn phương pháp chỉ dựa vào PSNR.</aside>
+</section>
